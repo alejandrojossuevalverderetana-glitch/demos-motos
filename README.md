@@ -17,6 +17,6 @@ Para habilitar WhatsApp, ingresá el número comercial con código de país y so
 
 ## Publicación
 
-El flujo de GitHub Pages publica `main`. La rama personalizada se conserva por separado y requiere una configuración de despliegue propia para tener una dirección pública independiente.
+El flujo de GitHub Pages publica la plantilla de `main` en la raíz y la versión de `motogarage506` en la ruta `/motogarage506/`. Los cambios en cualquiera de las dos ramas vuelven a publicar el sitio.
 
 Para operar una tienda comercial, desplegá los archivos en tu servidor. La plantilla no procesa pagos ni sincroniza inventario.
