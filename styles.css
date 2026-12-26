@@ -42,6 +42,13 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);
 @media(prefers-reduced-motion:reduce){
   .hero-art img{animation:none}
 }
+/* Mostrar cada producto completo, incluso si el PNG es muy ancho o alto. */
+.product-image img{
+  object-fit:contain;
+  object-position:center;
+  padding:8px;
+}
+.card:hover .product-image img{transform:none}
 /* El contenedor sigue las proporciones del PNG completo. */
 .brand-mark.has-logo{
   display:inline-flex;
