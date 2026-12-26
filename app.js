@@ -7,7 +7,7 @@ $("brandName").textContent = STORE.name;
 $("footerName").textContent = STORE.name;
 $("demoBanner").hidden = !STORE.demo;
 // Detecta el logo agregado a assets sin modificar el código.
-function loadLogo(extensions = ["png", "webp", "jpg", "svg"]){
+function loadLogo(extensions = ["png"]){
   if(!extensions.length)return;
   const [extension,...rest] = extensions;
   const image = new Image();
