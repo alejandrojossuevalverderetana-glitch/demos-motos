@@ -2,7 +2,7 @@ name: Deploy template and demos to Pages
 
 on:
   push:
-    branches: [main, motogarage506]
+    branches: [main, motogarage506, motorepuestos-rabbit]
   workflow_dispatch:
 
 permissions:
@@ -31,13 +31,20 @@ jobs:
         with:
           ref: motogarage506
           path: garage
+      - name: Checkout Moto Repuestos Rabbit
+        uses: actions/checkout@v4
+        with:
+          ref: motorepuestos-rabbit
+          path: rabbit
       - name: Prepare site
         run: |
-          mkdir -p _site/motogarage506
+          mkdir -p _site/motogarage506 _site/motorepuestos-rabbit
           cp plantilla/{index.html,styles.css,app.js,data.js} _site/
           cp -r plantilla/assets _site/
           cp garage/{index.html,styles.css,app.js,data.js} _site/motogarage506/
           cp -r garage/assets _site/motogarage506/
+          cp rabbit/{index.html,styles.css,app.js,data.js} _site/motorepuestos-rabbit/
+          cp -r rabbit/assets _site/motorepuestos-rabbit/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
