@@ -34,3 +34,25 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);
   .brand-mark.has-logo{height:44px}
   .brand-mark.has-logo img{height:100%;max-width:92px}
 }
+/* El contenedor sigue las proporciones del PNG completo. */
+.brand-mark.has-logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:max-content;
+  max-width:none;
+  min-width:0;
+  height:60px;
+  overflow:visible;
+}
+.brand-mark.has-logo img{
+  display:block;
+  width:auto;
+  height:100%;
+  max-width:none;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .brand-mark.has-logo{height:44px}
+}
