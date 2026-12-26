@@ -1,9 +1,9 @@
 # Propuesta visual para Moto Repuestos Rabbit
 
-Demo no oficial basada en la plantilla general. El emblema de conejo es un concepto de muestra y debe sustituirse por el logo autorizado del negocio.
+Demo no oficial con el logo y las imágenes de productos aportados para esta propuesta. Los precios son referencias tomadas de los anuncios y deben confirmarse con la tienda.
 
-Las tres imágenes de referencia proceden del catálogo público de [Moto Repuestos Rabbit](https://motorepuestosrabbitcr.com/). Confirmá permiso para utilizarlas antes de una publicación comercial. Los precios y la disponibilidad están pendientes de confirmación.
+La promoción de aros indicaba vigencia del 27 al 29 de noviembre de 2026. El catálogo muestra el precio anterior anunciado como referencia.
 
-Editá `data.js` para personalizar el catálogo. En modo demo las consultas se muestran como vista previa y no se envían.
+Editá `data.js` para cambiar nombres, precios y descripciones. Las imágenes están en `assets/rabbit/`. El modo demo mantiene las consultas como vista previa.
 
-Esta rama se publica en `/motorepuestos-rabbit/` mediante el flujo compartido de GitHub Pages.
+La página se publica en `/motorepuestos-rabbit/` mediante el flujo compartido de GitHub Pages.
