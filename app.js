@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const money = n => new Intl.NumberFormat("es-CR",{style:"currency",currency:STORE.currency,maximumFractionDigits:0}).format(n);
+const money = n => n == null ? "Consultar precio" : new Intl.NumberFormat("es-CR",{style:"currency",currency:STORE.currency,maximumFractionDigits:0}).format(n);
 let category = "Todos";
 const cart = new Map();
 document.title = STORE.name + " | Repuestos y accesorios";
@@ -49,11 +49,12 @@ function renderProducts(){
 }
 function updateCart(){
   $("cartCount").textContent=[...cart.values()].reduce((a,b)=>a+b,0);
-  $("cartItems").replaceChildren();let total=0;
+  $("cartItems").replaceChildren();let total=0,unknown=false;
   for(const [id,qty] of cart){
-    const p=PRODUCTS.find(x=>x.id===id);if(!p)continue;total+=p.price*qty;
+    const p=PRODUCTS.find(x=>x.id===id);if(!p)continue;
+    if(p.price == null)unknown=true;else total+=p.price*qty;
     const row=document.createElement("div");row.className="cart-row";
-    const label=document.createElement("span");label.textContent=p.name+" · "+money(p.price*qty);
+    const label=document.createElement("span");label.textContent=p.name+" · "+money(p.price == null ? null : p.price*qty);
     const controls=document.createElement("div");controls.className="qty";
     const minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Quitar una unidad");minus.onclick=()=>{qty<=1?cart.delete(id):cart.set(id,qty-1);updateCart()};
     const count=document.createElement("span");count.textContent=qty;
@@ -61,7 +62,7 @@ function updateCart(){
     controls.append(minus,count,plus);row.append(label,controls);$("cartItems").append(row);
   }
   if(!cart.size)$("cartItems").textContent="Todavía no agregaste productos.";
-  $("cartTotal").textContent="Total estimado: "+money(total);$("sendOrder").disabled=!cart.size;
+  $("cartTotal").textContent=unknown ? "Total por confirmar" : "Total estimado: "+money(total);$("sendOrder").disabled=!cart.size;
 }
 function consult(message){
   if(!STORE.demo && /^\d{8,15}$/.test(STORE.whatsapp)){
@@ -73,7 +74,7 @@ $("openCart").onclick=() => {$("cartDialog").showModal()};
 $("closeCart").onclick=() => $("cartDialog").close();
 $("closePreview").onclick=() => $("previewDialog").close();
 $("sendOrder").onclick=()=>{
-  const lines=[...cart].map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return q+" × "+p.name+" ("+money(p.price*q)+")"});
+  const lines=[...cart].map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return q+" × "+p.name+" ("+money(p.price == null ? null : p.price*q)+")"});
   $("cartDialog").close();consult("Hola, quisiera consultar disponibilidad en "+STORE.name+":\n"+lines.join("\n")+"\n¿Me confirman precio y disponibilidad?");
 };
 $("contactButton").onclick=()=>consult("Hola, quisiera consultar por un repuesto para mi moto.");

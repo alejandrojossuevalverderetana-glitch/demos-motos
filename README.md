@@ -1,22 +1,9 @@
-# Plantilla general de motorepuestos
+# Propuesta visual para Moto Repuestos Rabbit
 
-Catálogo estático adaptable a celulares con búsqueda, categorías y consultas por WhatsApp. Los productos, precios, logo e ilustraciones son de muestra.
+Demo no oficial basada en la plantilla general. El emblema de conejo es un concepto de muestra y debe sustituirse por el logo autorizado del negocio.
 
-## Versiones
+Las tres imágenes de referencia proceden del catálogo público de [Moto Repuestos Rabbit](https://motorepuestosrabbitcr.com/). Confirmá permiso para utilizarlas antes de una publicación comercial. Los precios y la disponibilidad están pendientes de confirmación.
 
-- `main` contiene la plantilla general y la moto animada.
-- `motogarage506` conserva la versión personalizada con su logo y productos.
+Editá `data.js` para personalizar el catálogo. En modo demo las consultas se muestran como vista previa y no se envían.
 
-## Personalizar
-
-Abrí `index.html` para ver la plantilla. Editá `STORE` y `PRODUCTS` en `data.js`. Guardá las imágenes PNG en `assets` y actualizá las rutas de cada producto.
-
-El logo se configura con `STORE.logo` en `data.js`. Las ilustraciones generales están en `assets/genericos/`.
-
-Para habilitar WhatsApp, ingresá el número comercial con código de país y solo dígitos en `STORE.whatsapp` y cambiá `demo` a `false`. En modo demo se muestra una vista previa de la consulta.
-
-## Publicación
-
-El flujo de GitHub Pages publica la plantilla de `main` en la raíz y la versión de `motogarage506` en la ruta `/motogarage506/`. Los cambios en cualquiera de las dos ramas vuelven a publicar el sitio.
-
-Para operar una tienda comercial, desplegá los archivos en tu servidor. La plantilla no procesa pagos ni sincroniza inventario.
+Esta rama se publica en `/motorepuestos-rabbit/` mediante el flujo compartido de GitHub Pages.
