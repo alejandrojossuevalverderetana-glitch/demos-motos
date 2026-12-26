@@ -34,6 +34,14 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);
   .brand-mark.has-logo{height:44px}
   .brand-mark.has-logo img{height:100%;max-width:92px}
 }
+@keyframes moto-flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.hero-art img{animation:moto-flotar 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .hero-art img{animation:none}
+}
 /* El contenedor sigue las proporciones del PNG completo. */
 .brand-mark.has-logo{
   display:inline-flex;
