@@ -17,7 +17,7 @@ function loadLogo(extensions = ["png"]){
     $("brandMark").classList.add("has-logo");
   };
   image.onerror = () => loadLogo(rest);
-  image.src = "assets/logo." + extension;
+  image.src = STORE.logo || "assets/logo." + extension;
 }
 loadLogo();
 function renderFilters(){

@@ -11,7 +11,7 @@ Catálogo estático adaptable a celulares con búsqueda, categorías y consultas
 
 Abrí `index.html` para ver la plantilla. Editá `STORE` y `PRODUCTS` en `data.js`. Guardá las imágenes PNG en `assets` y actualizá las rutas de cada producto.
 
-El logo se carga automáticamente desde `assets/logo.png`. La ilustración principal está en `assets/moto-ilustrada.png`.
+El logo se configura con `STORE.logo` en `data.js`. Las ilustraciones generales están en `assets/genericos/`.
 
 Para habilitar WhatsApp, ingresá el número comercial con código de país y solo dígitos en `STORE.whatsapp` y cambiá `demo` a `false`. En modo demo se muestra una vista previa de la consulta.
 
