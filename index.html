@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11141a">
+  <meta name="description" content="Catálogo de repuestos y accesorios para motocicletas. Consulta disponibilidad por WhatsApp.">
+  <title>MotoGarage506 | Repuestos y accesorios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner">DEMO DE CATÁLOGO · Productos y precios ilustrativos</div>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong id="brandName">MotoGarage<span>506</span></strong><small>REPUESTOS &amp; ACCESORIOS</small></span>
+    </a>
+    <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></nav>
+    <button class="cart-button" id="openCart" type="button">Cotización <span id="cartCount">0</span></button>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="line"></span> CATÁLOGO DE MOTOREPUESTOS</div>
+        <h1>Tu moto,<br><em>lista para rodar.</em></h1>
+        <p>Explorá repuestos y accesorios. Elegí tus productos y prepará una consulta por WhatsApp.</p>
+        <a class="primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/moto.svg" alt=""></div>
+    </section>
+    <section class="catalog" id="catalogo">
+      <div class="section-head">
+        <div><div class="eyebrow"><span class="line"></span> PRODUCTOS</div><h2>Catálogo de repuestos</h2></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar producto..." aria-label="Buscar producto"></label>
+      </div>
+      <div class="filters" id="filters" aria-label="Categorías"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid"></div>
+      <p id="empty" hidden>No encontramos productos con esa búsqueda.</p>
+    </section>
+    <section class="contact" id="contacto">
+      <div><div class="eyebrow"><span class="line"></span> CONTACTO</div><h2>¿Buscás una pieza?</h2><p id="contactText">Consultá disponibilidad y compatibilidad antes de comprar.</p></div>
+      <button class="primary" id="contactButton" type="button">Consultar por WhatsApp ↗</button>
+    </section>
+  </main>
+  <footer> <span id="footerName">MotoGarage506</span> <span>· Catálogo digital</span></footer>
+  <dialog id="cartDialog">
+    <div class="dialog-head"><h2>Tu cotización</h2><button id="closeCart" class="close" aria-label="Cerrar" type="button">×</button></div>
+    <div id="cartItems"></div>
+    <p class="total" id="cartTotal"></p>
+    <p class="note">Los precios y la disponibilidad se confirman con la tienda.</p>
+    <button class="primary" id="sendOrder" type="button">Preparar consulta ↗</button>
+  </dialog>
+  <dialog id="previewDialog">
+    <div class="dialog-head"><h2>Consulta preparada</h2><button id="closePreview" class="close" aria-label="Cerrar" type="button">×</button></div>
+    <p class="note" id="previewNote">Vista previa de demostración. No se enviará ningún mensaje.</p>
+    <textarea id="previewText" readonly rows="8" aria-label="Texto de consulta"></textarea>
+    <button class="primary" id="copyText" type="button">Copiar consulta</button>
+    <p id="copyStatus" role="status"></p>
+  </dialog>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
