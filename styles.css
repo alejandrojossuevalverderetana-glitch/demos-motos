@@ -28,3 +28,9 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);
 @media(max-width:760px){
   .product-image{height:auto;aspect-ratio:1 / 1}
 }
+.brand-mark.has-logo{height:60px;min-width:0}
+.brand-mark.has-logo img{height:100%;width:auto;max-width:130px}
+@media(max-width:760px){
+  .brand-mark.has-logo{height:44px}
+  .brand-mark.has-logo img{height:100%;max-width:92px}
+}
