@@ -6,6 +6,20 @@ document.title = STORE.name + " | Repuestos y accesorios";
 $("brandName").textContent = STORE.name;
 $("footerName").textContent = STORE.name;
 $("demoBanner").hidden = !STORE.demo;
+// Detecta el logo agregado a assets sin modificar el código.
+function loadLogo(extensions = ["png", "webp", "jpg", "svg"]){
+  if(!extensions.length)return;
+  const [extension,...rest] = extensions;
+  const image = new Image();
+  image.onload = () => {
+    image.alt = "";
+    $("brandMark").replaceChildren(image);
+    $("brandMark").classList.add("has-logo");
+  };
+  image.onerror = () => loadLogo(rest);
+  image.src = "assets/logo." + extension;
+}
+loadLogo();
 function renderFilters(){
   $("filters").replaceChildren();
   for(const name of ["Todos",...new Set(PRODUCTS.map(p=>p.category))]){
